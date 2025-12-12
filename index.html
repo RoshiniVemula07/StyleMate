@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StyleMate</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <h1>StyleMate — Simple wardrobe</h1>
+  <div class="muted">organize wardrobe and plan outfits</div>
+</header>
+
+<div class="container">
+  <div>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:8px">Add new item</div>
+      <label class="block">Item name</label>
+      <input id="itemName" type="text" placeholder="e.g. Blue T-shirt" />
+
+      <label class="block">Category</label>
+      <select id="itemCategory">
+        <option>Top</option><option>Bottom</option><option>Shoes</option>
+        <option>Accessory</option><option>Pants</option><option>cordsets</option>
+        <option>shirts</option>
+      </select>
+
+      <label class="block">Upload image</label>
+      <input id="itemImage" type="file" accept="image/*" />
+
+      <div class="row">
+        <button class="btn" onclick="addItem()">Add item</button>
+        <button class="btn secondary" onclick="clearForm()">Clear</button>
+      </div>
+      <div id="msg" class="muted" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div style="font-weight:700">Saved Outfits</div>
+      <div id="outfitsList" class="outfits-list" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-weight:700">Wardrobe</div>
+        <div class="muted">Filter:
+          <select id="filter" style="padding:6px;border-radius:8px;border:1px solid #e9eef6" onchange="renderWardrobe()">
+            <option>All</option><option>Top</option><option>Bottom</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="wardrobe" class="wardrobe" aria-live="polite" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div style="font-weight:700">Create Outfit</div>
+      <div class="muted" style="margin-top:6px">Select items from wardrobe</div>
+      <div style="margin-top:12px" class="outfit-area">
+        <div style="font-weight:600">Selected items preview</div>
+        <div id="selectedPreview" class="selected-preview"></div>
+        <input id="outfitName" type="text" placeholder="Outfit name" />
+        <button class="btn" onclick="saveOutfit()">Save Outfit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>StyleMate UI Demo</footer>
+<script src="app.js"></script>
+</body>
+</html>
